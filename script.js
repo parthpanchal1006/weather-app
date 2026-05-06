@@ -12,11 +12,12 @@ const humidityvalueTxt = document.querySelector(".Humidity-value-txt");
 const windvalue = document.querySelector(".wind-value-txt");
 const weatherSummaryImg = document.querySelector(".weather-summary-img");
 const currentDateTxt = document.querySelector(".current-date-txt");
-const forecastItemscontainer = document.querySelector(".forecast-items-container");
+const forecastItemscontainer = document.querySelector(
+  ".forecast-items-container",
+);
 
-const apikey = "c9d8650f1e62e7ec575124b3f87ba517"; // 🔥 replace with your key
+const apikey = "c9d8650f1e62e7ec575124b3f87ba517";
 
-// 🔍 Search button
 searchbtn.addEventListener("click", () => {
   if (cityinput.value.trim() !== "") {
     updateweatherInfo(cityinput.value);
@@ -25,7 +26,6 @@ searchbtn.addEventListener("click", () => {
   }
 });
 
-// ⌨️ Enter key
 cityinput.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && cityinput.value.trim() !== "") {
     updateweatherInfo(cityinput.value);
@@ -34,7 +34,6 @@ cityinput.addEventListener("keydown", (event) => {
   }
 });
 
-// 🌐 Fetch API (FIXED NAME)
 async function getFetchData(endPoint, city) {
   const apiUrl = `https://api.openweathermap.org/data/2.5/${endPoint}?q=${city}&appid=${apikey}&units=metric`;
 
@@ -42,7 +41,6 @@ async function getFetchData(endPoint, city) {
   return response.json();
 }
 
-// 🌤️ Weather Icon
 function getweaatherIcon(id) {
   if (id <= 232) return "thunderstorm.svg";
   if (id <= 321) return "drizzle.svg";
@@ -53,7 +51,6 @@ function getweaatherIcon(id) {
   return "clouds.svg";
 }
 
-// 📅 Date
 function getCurrentDate() {
   const currentDate = new Date();
   return currentDate.toLocaleDateString("en-GB", {
@@ -63,7 +60,6 @@ function getCurrentDate() {
   });
 }
 
-// 🌍 Main Weather
 async function updateweatherInfo(city) {
   const weatherData = await getFetchData("weather", city);
 
@@ -93,7 +89,6 @@ async function updateweatherInfo(city) {
   showDisplaySection(weatherInfoSection);
 }
 
-// 📊 Forecast (FIXED ERROR HERE)
 async function updateForecastsInfo(city) {
   const forecastsData = await getFetchData("forecast", city);
 
@@ -112,7 +107,6 @@ async function updateForecastsInfo(city) {
   });
 }
 
-// 📦 Forecast Item (FIXED HTML INSERT)
 function updateForecastitem(weatherData) {
   const {
     dt_txt,
@@ -136,10 +130,9 @@ function updateForecastitem(weatherData) {
   forecastItemscontainer.insertAdjacentHTML("beforeend", forecastItem);
 }
 
-// 🔄 Show Section
 function showDisplaySection(section) {
   [weatherInfoSection, searchCitySection, notFoundSection].forEach(
-    (sec) => (sec.style.display = "none")
+    (sec) => (sec.style.display = "none"),
   );
 
   section.style.display = "flex";

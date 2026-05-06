@@ -27,13 +27,9 @@ body::before {
   background: rgb(0, 0, 0, 0.15);
   backdrop-filter: blur(15px);
 }
-/* utility class */
 .regular-txt {
   font-weight: 400;
 }
-
-/* end utility class */
-
 .main-container {
   width: 90%;
   max-width: 450px;
@@ -49,7 +45,6 @@ body::before {
   margin-bottom: 25px;
 }
 
-/* Input container */
 .city-input {
   width: 100%;
   padding: 10px 16px;
@@ -77,9 +72,6 @@ body::before {
   display: flex;
   cursor: pointer;
 }
-/*End Input container */
-
-/* section weather info */
 .weather-info {
   display: flex;
   flex-direction: column;
@@ -145,9 +137,6 @@ body::before {
   width: 35px;
   height: 35px;
 }
-/*end section weather info */
-
-/* Section Message */
 .section-message {
   display: flex;
   flex-direction: column;
@@ -160,9 +149,6 @@ body::before {
   height: 180px;
   width: fit-content;
 }
-/*end Section Message */
-
-/* Responsive Design */
 @media screen and (max-width: 500px) {
   .main-container {
     padding: 20px;
@@ -183,4 +169,3 @@ body::before {
     height: 140px;
   }
 }
-
